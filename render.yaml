@@ -1,0 +1,27 @@
+# Render Blueprint — ربات تلگرام تبدیل فایل به لینک و لینک به فایل
+# راه‌اندازی: Render Dashboard > New > Blueprint > انتخاب همین مخزن GitHub
+# هنگام ساخت، Render مقدار BOT_TOKEN را از تو می‌پرسد (sync: false یعنی
+# مقدارش در گیت‌هاب نیست و فقط در خود Render ذخیره می‌شود).
+services:
+  - type: web
+    name: sajjad-file-bot
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: WEBHOOK
+        value: "1"
+      # توکن BotFather — فقط اینجا در Render وارد کن، هرگز در چت یا گیت‌هاب نفرست
+      - key: BOT_TOKEN
+        sync: false
+      # کلید چت هوش مصنوعی (اختیاری) — کلید رایگان از openrouter.ai/keys
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: AI_MODEL
+        value: openrouter/free
